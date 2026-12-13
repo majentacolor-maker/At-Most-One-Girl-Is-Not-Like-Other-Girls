@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=0.95in,top=0.85in,footskip=0.45in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{fancyhdr}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+% ---- author block: change these three lines to rebrand the paper ----
+\newcommand{\authorname}{Jimmy Edgar}
+\newcommand{\authoraffil}{Independent Researcher, Department of Extremal Combinatorics and Vibes}
+\newcommand{\footerline}{@jimmyedgar $\cdot$ Working Paper No.\ $\le 1$}
+% ----------------------------------------------------------------------
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\small\ttfamily \footerline}
+\fancyfoot[R]{\small \thepage}
+
+\captionsetup{font=small,labelfont=bf}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\vspace{-1.2cm}\Large At Most One Girl Is Not Like Other Girls: An Extremal Theorem, Its Dual for Guys, and the Half-Life of Being Different}
+\author{\authorname\\[2pt]\normalsize \authoraffil}
+\date{November 29, 2026}
+
+\begin{document}
+\maketitle
+\thispagestyle{fancy}
+
+\begin{abstract}
+\noindent ``I'm not like other girls'' and its dual, ``I'm not like other guys'', are the most common uniqueness claims in the dating literature. We give the claim a precise meaning: a person is not like the others if every other member of the group finds her the person they are least like. We prove that in any group of three or more at most one person satisfies this, for every notion of similarity whatsoever, including vibes; the proof never uses gender, so the same bound holds for guys. If everyone in a class of thirty makes the claim, at least twenty-nine are wrong. Being in everyone's least-similar 1\% is possible for at most 1\% of people. On the other hand, with fifty independent traits, $90\%$ of people are a two-sigma outlier on at least one, so everybody is different in some respect and at most one person is different in the respect that counts. Finally, announcing a distinguishing trait exposes it to imitation: the claim then decays exponentially with a half-life of one year divided by the size of the audience. Posted to $365$ followers, it has a half-life of exactly one day.
+\end{abstract}
+
+\section{The Extremal Theorem}
+
+\begin{definition}[Not like the others]\label{def:nlo}
+Let $P$ be a group of $n\ge3$ people and let $\delta(j,i)$ be any real number expressing how unlike person $j$ finds person $i$. No symmetry, triangle inequality or agreement between observers is assumed. Person $i$ is \emph{not like the others} if every other member regards her as the person they are least like:
+\[
+  \delta(j,i)>\delta(j,k)\qquad\text{for all } j\neq i \text{ and all } k\notin\{i,j\}.
+\]
+\end{definition}
+
+\begin{theorem}[At most one girl is not like other girls]\label{thm:main}
+In any group of three or more girls, under any notion of dissimilarity, at most one girl is not like the other girls.
+\end{theorem}
+
+\begin{proof}
+Suppose $i\ne i'$ are both not like the others. Since $n\ge3$ there is a third person $k\notin\{i,i'\}$. Applying Definition~\ref{def:nlo} to $i$ with $j=k$ gives $\delta(k,i)>\delta(k,i')$, and applying it to $i'$ gives $\delta(k,i')>\delta(k,i)$. Both cannot hold.
+\end{proof}
+
+\begin{corollary}[At most one guy is not like other guys]\label{cor:guys}
+The same holds for guys. The proof makes no use of gender, which we regard as a finding in itself.
+\end{corollary}
+
+\begin{corollary}[Universal claims]\label{cor:class}
+If all $n$ members of a group claim to be not like the others, at least $n-1$ are wrong. In a class of $30$ girls, at least $29$ are wrong, a false-claim rate of at least $96.7\%$. In a class of $30$ guys, the same.
+\end{corollary}
+
+\begin{corollary}[The market for exceptional people]\label{cor:market}
+If every girl will date only a guy who is not like other guys, and every guy only a girl who is not like other girls, then at most one couple forms.
+\end{corollary}
+
+\begin{remark}[Couples]
+The hypothesis $n\ge3$ cannot be dropped. In a group of two the condition is vacuous, so both people are not like the others. Two people can each be unlike anyone else provided there is nobody else, which is the mathematical content of romance.
+\end{remark}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  ppl/.style={circle,draw,thick,fill=gray!12,minimum size=0.42cm,inner sep=0pt},
+  cand/.style={circle,draw,thick,minimum size=0.75cm,font=\small},
+  lab/.style={font=\scriptsize,fill=white,inner sep=1.5pt,align=center}]
+  \draw[gray!60,dashed,rounded corners=10pt] (-1.55,-1.25) rectangle (1.55,1.2);
+  \node[font=\scriptsize,gray!50!black,anchor=north] at (0,-1.3) {the other girls (or guys)};
+  \foreach \x/\y in {-1.0/0.6,-0.4/0.85,0.55/0.7,1.1/-0.35,-1.1/-0.3,-0.35/-0.75,0.6/-0.65}{
+    \node[ppl] at (\x,\y) {};
+  }
+  \node[ppl,fill=yellow!40] (k) at (0.05,-0.05) {};
+  \node[font=\scriptsize,anchor=north] at (0.05,-0.27) {$k$};
+  \node[cand,fill=blue!10] (i) at (5.6,0.2) {$i$};
+  \node[cand,fill=red!10] (ip) at (-5.2,0.9) {$i'$};
+  \draw[thick,-{Stealth[length=2.2mm]}] (k) -- node[lab,above,pos=0.62]{$\delta(k,i)$\\least like?} (i);
+  \draw[thick,-{Stealth[length=2.2mm]}] (k) -- node[lab,above,pos=0.62]{$\delta(k,i')$\\least like?} (ip);
+  \node[font=\scriptsize,align=center,draw,rounded corners=2pt,fill=white] at (0.2,-2.35) {$k$ has exactly one person she is least like.\quad Either $\delta(k,i)>\delta(k,i')$ or the reverse, not both.};
+\end{tikzpicture}
+\caption{Proof of Theorem~\ref{thm:main}. Two candidates $i$ and $i'$ can each be unlike the group, but any third person $k$ must rank one of them as more unlike herself than the other. Only that one can claim the title.}
+\label{fig:proof}
+\end{figure}
+
+\begin{proposition}[Being in everyone's bottom 1\%]\label{prop:topm}
+Say that $i$ is \emph{not like most others at level $m$} if, for every $j\ne i$, fewer than $m$ people $k\notin\{i,j\}$ satisfy $\delta(j,k)\ge\delta(j,i)$. At most $m+1$ people are, and at most $m$ if $n>m+1$. In a year group of $1{,}000$, at most $9$ people can lie in the least-similar $1\%$ ($m=9$) of everyone else's ranking.
+\end{proposition}
+
+\begin{proof}
+Let $L_j$ be the set of $i\ne j$ with fewer than $m$ people $k\notin\{i,j\}$ such that $\delta(j,k)\ge\delta(j,i)$. If $|L_j|\ge m+1$, the member $i_0$ of $L_j$ with the smallest $\delta(j,\cdot)$ would have at least $m$ such $k$, so $|L_j|\le m$. Let $S$ be the set of qualifying people. Each $j\notin S$ has $S\subseteq L_j$, so $|S|\le m$ if such a $j$ exists; each $j\in S$ has $S\setminus\{j\}\subseteq L_j$, so $|S|\le m+1$. With $n=1000$, $m=\lfloor0.01\cdot999\rfloor=9<n-1$.
+\end{proof}
+
+\noindent Theorem~\ref{thm:main} is the case $m=1$. The pursuit of moderate difference is well documented \cite{snyderFromkin1980,brewer1991}; we have shown that the immoderate version is a singleton.
+
+\section{Everybody Is Different About Something}
+
+The definition above is global: she must be least like everyone. The everyday version is local.
+
+\begin{proposition}[Local uniqueness is universal]\label{prop:local}
+Suppose each person has $d$ independent traits, each standard normal in the population. The probability that a person is a two-sigma outlier on at least one trait is $1-(1-p)^d$ with $p=\Pr(|Z|>2)=0.0455$. For $d=50$ this is $90.3\%$, while the probability of being an outlier on all fifty is $p^{50}=8.0\times10^{-68}$.
+\end{proposition}
+
+\begin{proof}
+Independence across traits; $p=\operatorname{erfc}(\sqrt2)=0.04550$, $1-0.9545^{50}=0.9025$.
+\end{proof}
+
+\noindent So nine people in ten are not like other girls in some respect, and none is in every respect. Theorem~\ref{thm:main} reserves the global title for at most one, while Proposition~\ref{prop:local} hands out the local title to almost everyone. The discourse uses the second as if it were the first. That nearly everyone accepts a generic personality sketch, written for nobody in particular, as an accurate description of themselves is one of the oldest results in the field \cite{forer1949}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.86\textwidth, height=5.2cm,
+  xmin=0, xmax=100, ymin=0, ymax=1.05,
+  xlabel={number of independent traits $d$}, ylabel={probability},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,at={(0.98,0.45)},anchor=north east},legend cell align=left,
+  samples=101]
+  \addplot[very thick,blue!70!black,domain=0:100] {1-(1-0.0455003)^x};
+  \addlegendentry{outlier on at least one trait}
+  \addplot[very thick,red!70!black,domain=0:100] {0.0455003^x};
+  \addlegendentry{outlier on every trait}
+  \draw[dotted,thick] (axis cs:50,0) -- (axis cs:50,0.9025);
+  \fill[blue!70!black] (axis cs:50,0.9025) circle (2pt);
+  \node[font=\scriptsize,anchor=south east] at (axis cs:49,0.92) {$d=50$: $90.3\%$};
+\end{axis}
+\end{tikzpicture}
+\caption{Proposition~\ref{prop:local}. With enough traits, almost everyone is a two-sigma outlier on something (blue), and almost nobody is an outlier on everything (red, which is indistinguishable from zero beyond $d=2$).}
+\label{fig:local}
+\end{figure}
+
+\section{The Half-Life of Being Different}
+
+A distinguishing trait is only distinguishing while nobody else has it. Announcing it creates an audience that can copy it.
+
+\begin{definition}[Disclosure]\label{def:disclosure}
+At $t=0$ a person announces a trait that nobody in her audience of $m$ people has (``I mostly hang out with the guys''; dually, ``I actually go to therapy''). Each audience member independently adopts the trait at rate $\beta$ per year, as in the external-influence case of the Bass model \cite{bass1969}. The claim is \emph{true} at time $t$ if no audience member has adopted it.
+\end{definition}
+
+\begin{theorem}[Half-life of being different]\label{thm:halflife}
+The claim is true at time $t$ with probability $e^{-m\beta t}$, so its truth decays exponentially with half-life
+\[
+  t_{1/2}=\frac{\ln 2}{m\beta}.
+\]
+If a single person adopts the trait within a year with probability $\tfrac12$ (so $\beta=\ln2$), then $t_{1/2}=1/m$ years: $91$ days in a friend group of $4$, one week for an audience of $52$, \emph{exactly one day} for $365$ followers, and $53$ minutes for $10{,}000$.
+\end{theorem}
+
+\begin{proof}
+Adoption times are independent and exponential with rate $\beta$, so the first adoption among $m$ people is exponential with rate $m\beta$ and $\Pr(\text{no adoption by }t)=e^{-m\beta t}$. With $\beta=\ln2$, $t_{1/2}=1/m$ years; $365/4=91.25$ days, $365/52=7.0$ days, and $525{,}600/10{,}000=52.6$ minutes.
+\end{proof}
+
+\begin{corollary}[Uniqueness is a trade secret]\label{cor:secret}
+A distinguishing trait can be kept or announced, but an announced trait is expected to stay distinguishing for only $1/(m\beta)$ years, which for $365$ followers is $1.44$ days.
+\end{corollary}
+
+\noindent When everyone pursues difference by observing and avoiding the majority, the anti-conformists end up synchronised with one another \cite{touboul2014}. Diffusion theory has a name for people who adopt a trait after it has been announced as rare: the early majority \cite{rogers1962}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.9\textwidth, height=5.6cm,
+  xmin=0, xmax=120, ymin=0, ymax=1.05,
+  xtick={0,7,30,60,91,120},
+  xlabel={days since announcing the trait}, ylabel={probability the claim is still true},
+  axis lines=left, tick label style={font=\footnotesize}, label style={font=\footnotesize},
+  legend style={font=\footnotesize,draw=none,at={(0.5,-0.25)},anchor=north},legend columns=2,legend cell align=left,
+  samples=200]
+  \addplot[very thick,gray,domain=0:120] {2^(-x/365)};
+  \addlegendentry{audience of 1 (half-life 1 year)}
+  \addplot[very thick,blue!50,domain=0:120] {2^(-4*x/365)};
+  \addlegendentry{friend group of 4 (91 days)}
+  \addplot[very thick,blue!80!black,domain=0:120] {2^(-12*x/365)};
+  \addlegendentry{group chat of 12 (30 days)}
+  \addplot[very thick,red!70!black,domain=0:120] {2^(-52*x/365)};
+  \addlegendentry{52 followers (one week)}
+  \draw[dashed] (axis cs:0,0.5) -- (axis cs:120,0.5);
+  \node[font=\scriptsize,anchor=south west] at (axis cs:100,0.5) {half true};
+  \fill (axis cs:91.25,0.5) circle (1.8pt);
+  \fill (axis cs:30.42,0.5) circle (1.8pt);
+  \fill (axis cs:7.02,0.5) circle (1.8pt);
+\end{axis}
+\end{tikzpicture}
+\caption{Theorem~\ref{thm:halflife} with $\beta=\ln2$. The claim ``I'm not like other girls'' (or guys) decays exponentially once made, faster the more people hear it. For an audience of $365$ the curve would reach one half on day one and is not drawn, out of respect.}
+\label{fig:decay}
+\end{figure}
+
+\begin{remark}
+The sentence ``I'm not like other girls'' is itself a trait. It has been adopted by a sufficiently large share of the population that, by Definition~\ref{def:nlo}, saying it is now like other girls. The same is true of saying that you are not like other guys, and of saying that you have noticed this.
+\end{remark}
+
+\section{Conclusion}
+
+Being not like the others, in the sense that everyone else finds you the person they are least like, is a title that at most one member of any group can hold, whatever the group means by ``like''. The theorem is the same for girls and for guys, and is silent on which of the two says it more. The local version, being unusual in something, belongs to nearly everyone, which is why the claim feels true to nearly everyone who makes it. Whichever version one means, saying it out loud starts a clock: the trait is copied at a rate proportional to the audience, and the claim has a half-life of a year divided by the number of people who heard it. This paper continues the series on height \cite{edgar2026a}, body count \cite{edgar2026b} and situationships \cite{edgar2026c}, each of which, we note, is not like the other papers.
+
+\paragraph{Data and code availability.} None, as is traditional.
+
+\begin{thebibliography}{99}\small
+\bibitem{bass1969} F.~M. Bass. A new product growth for model consumer durables. \emph{Management Science}, 15(5):215--227, 1969.
+\bibitem{brewer1991} M.~B. Brewer. The social self: On being the same and different at the same time. \emph{Personality and Social Psychology Bulletin}, 17(5):475--482, 1991.
+\bibitem{edgar2026a} J.~Edgar. On the hyperinflation of self-reported height on dating platforms. Working Paper No.\ $6'0''$, 2026.
+\bibitem{edgar2026b} J.~Edgar. On the conservation of body count. Working Paper No.\ $\sqrt2$, 2026.
+\bibitem{edgar2026c} J.~Edgar. The situationship is a Ponzi scheme. Working Paper No.\ $t^\star\approx3$, 2026.
+\bibitem{forer1949} B.~R. Forer. The fallacy of personal validation: A classroom demonstration of gullibility. \emph{Journal of Abnormal and Social Psychology}, 44(1):118--123, 1949.
+\bibitem{rogers1962} E.~M. Rogers. \emph{Diffusion of Innovations}. Free Press, 1962.
+\bibitem{snyderFromkin1980} C.~R. Snyder and H.~L. Fromkin. \emph{Uniqueness: The Human Pursuit of Difference}. Plenum Press, 1980.
+\bibitem{touboul2014} J.~Touboul. The hipster effect: When anti-conformists all look the same. arXiv preprint, 2014.
+\end{thebibliography}
+
+\end{document}
